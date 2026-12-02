@@ -128,7 +128,7 @@ export default function Destinations({
                   <div>
                     <span className="text-xs text-[#5a3e2b]/65">From</span>
                     <p className="text-lg font-bold text-[#5a3e2b]">
-                      ${item.price.toLocaleString()}
+                      ₹{item.price.toLocaleString('en-IN')}
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5a3e2b] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:text-[#d5851f]">

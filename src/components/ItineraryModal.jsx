@@ -135,7 +135,7 @@ export default function ItineraryModal({ destination, isOpen, onClose }) {
                 className="w-full cursor-pointer rounded-full bg-[#d5851f] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#5a3e2b]"
               >
                 {destination
-                  ? `Request Custom Quote · From $${destination.price.toLocaleString()}`
+                  ? `Request Custom Quote · From ₹${destination.price.toLocaleString('en-IN')}`
                   : 'Request Custom Itinerary'}
               </button>
             </form>

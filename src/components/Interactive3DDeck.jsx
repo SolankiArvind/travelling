@@ -131,7 +131,7 @@ export default function Interactive3DDeck({ onSelectDestination }) {
                       style={{ transform: 'translateZ(24px)' }}
                     >
                       <span className="inline-block rounded-full bg-[#87a96b]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
-                        {item.tag} · ${item.price.toLocaleString()}
+                        {item.tag} · ₹{item.price.toLocaleString('en-IN')}
                       </span>
                       <h4 className="font-display mt-2 text-2xl font-semibold text-[#f6f3ec] drop-shadow-sm">
                         {item.title}

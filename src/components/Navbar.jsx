@@ -21,7 +21,7 @@ export default function Navbar({ onPlanTrip }) {
             <CompassIcon className="h-5 w-5" />
           </span>
           <span className="font-display text-xl font-semibold tracking-tight text-[#5a3e2b]">
-            Arvid
+            Safar
           </span>
         </a>
 
