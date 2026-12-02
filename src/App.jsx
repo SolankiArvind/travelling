@@ -49,7 +49,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-stone-900">
+    <div className="min-h-screen overflow-x-hidden bg-[#f6f3ec] text-[#5a3e2b]">
       <Navbar onPlanTrip={handleOpenPlanTrip} />
       <main>
         <Hero onSearch={handleHeroSearch} />

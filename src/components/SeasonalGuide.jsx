@@ -19,10 +19,10 @@ export default function SeasonalGuide({ onSelectDestination }) {
     <section id="seasons" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-700">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#d5851f]">
             Seasonal Calendar
           </p>
-          <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
+          <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#5a3e2b] sm:text-4xl">
             Where to go, when it shines
           </h2>
         </div>
@@ -37,8 +37,8 @@ export default function SeasonalGuide({ onSelectDestination }) {
                 onClick={() => setActiveSeason(season)}
                 className={`cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition ${
                   isActive
-                    ? 'bg-amber-800 text-white shadow-sm'
-                    : 'border border-stone-300 bg-white text-stone-700 hover:bg-stone-100'
+                    ? 'bg-[#d5851f] text-white shadow-sm'
+                    : 'border border-[#5a3e2b]/20 bg-white text-[#5a3e2b] hover:border-[#87a96b] hover:bg-[#87a96b]/15'
                 }`}
               >
                 {season}
@@ -48,17 +48,17 @@ export default function SeasonalGuide({ onSelectDestination }) {
         </div>
       </div>
 
-      <div className="mt-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-col justify-between gap-2 border-b border-stone-100 pb-6 sm:flex-row sm:items-center">
+      <div className="mt-8 rounded-3xl border border-[#5a3e2b]/15 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex flex-col justify-between gap-2 border-b border-[#5a3e2b]/10 pb-6 sm:flex-row sm:items-center">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#87a96b]">
               {current.months}
             </span>
-            <h3 className="font-display mt-1 text-2xl font-semibold text-stone-900">
+            <h3 className="font-display mt-1 text-2xl font-semibold text-[#5a3e2b]">
               {current.headline}
             </h3>
           </div>
-          <span className="text-xs font-medium text-stone-500">
+          <span className="text-xs font-medium text-[#5a3e2b]/70">
             Handpicked {activeSeason.toLowerCase()} windows
           </span>
         </div>
@@ -68,9 +68,9 @@ export default function SeasonalGuide({ onSelectDestination }) {
             <div
               key={pick.region}
               onClick={() => handleOpenPick(pick.destinationId)}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-[#FAF8F5] transition hover:shadow-lg sm:flex-row"
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#5a3e2b]/15 bg-[#f6f3ec] transition hover:border-[#87a96b] hover:shadow-lg sm:flex-row"
             >
-              <div className="aspect-[16/10] w-full shrink-0 overflow-hidden bg-stone-200 sm:aspect-square sm:w-44">
+              <div className="aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#ede7db] sm:aspect-square sm:w-44">
                 <img
                   src={pick.image}
                   alt={pick.region}
@@ -80,17 +80,17 @@ export default function SeasonalGuide({ onSelectDestination }) {
               </div>
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                  <span className="inline-block rounded-full bg-[#87a96b]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#5a3e2b]">
                     {pick.temp}
                   </span>
-                  <h4 className="font-display mt-2.5 text-lg font-semibold text-stone-900 group-hover:text-amber-800">
+                  <h4 className="font-display mt-2.5 text-lg font-semibold text-[#5a3e2b] group-hover:text-[#d5851f]">
                     {pick.region}
                   </h4>
-                  <p className="mt-1 text-sm text-stone-600">{pick.vibe}</p>
+                  <p className="mt-1 text-sm text-[#5a3e2b]/80">{pick.vibe}</p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-stone-900">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5a3e2b] group-hover:text-[#d5851f]">
                   Explore itinerary
-                  <ArrowRightIcon className="h-3.5 w-3.5 text-amber-700 transition-transform group-hover:translate-x-1" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 text-[#d5851f] transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
             </div>

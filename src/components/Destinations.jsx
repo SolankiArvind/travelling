@@ -14,10 +14,10 @@ export default function Destinations({
     <section id="destinations" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-700">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#d5851f]">
             Curated Destinations
           </p>
-          <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
+          <h2 className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#5a3e2b] drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] sm:text-4xl">
             Where will your next chapter begin?
           </h2>
         </div>
@@ -30,10 +30,10 @@ export default function Destinations({
                 key={category}
                 type="button"
                 onClick={() => onSelectCategory(category)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition ${
+                className={`cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition sm:px-4 sm:text-sm ${
                   isActive
-                    ? 'bg-stone-900 text-white shadow-sm'
-                    : 'border border-stone-300 bg-white text-stone-700 hover:border-stone-400 hover:bg-stone-100'
+                    ? 'bg-[#5a3e2b] text-[#f6f3ec] shadow-sm'
+                    : 'border border-[#5a3e2b]/20 bg-white/80 text-[#5a3e2b] hover:border-[#87a96b] hover:bg-[#87a96b]/15'
                 }`}
               >
                 {category}
@@ -44,14 +44,14 @@ export default function Destinations({
       </div>
 
       {searchQuery && (
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
+        <div className="mt-6 flex items-center justify-between rounded-xl border border-[#87a96b]/40 bg-[#87a96b]/15 px-4 py-2.5 text-sm text-[#5a3e2b]">
           <span>
             Showing results for <strong className="font-semibold">"{searchQuery}"</strong>
           </span>
           <button
             type="button"
             onClick={onClearSearch}
-            className="cursor-pointer font-semibold underline hover:text-amber-700"
+            className="cursor-pointer font-semibold text-[#d5851f] underline hover:text-[#5a3e2b]"
           >
             Clear filter
           </button>
@@ -59,11 +59,11 @@ export default function Destinations({
       )}
 
       {destinations.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center">
-          <p className="font-display text-xl font-medium text-stone-800">
+        <div className="mt-12 rounded-2xl border border-dashed border-[#5a3e2b]/30 bg-white/80 p-12 text-center">
+          <p className="font-display text-xl font-medium text-[#5a3e2b]">
             No matching journeys found
           </p>
-          <p className="mt-2 text-sm text-stone-500">
+          <p className="mt-2 text-sm text-[#5a3e2b]/70">
             Try clearing your search or selecting another travel style.
           </p>
           <button
@@ -72,7 +72,7 @@ export default function Destinations({
               onSelectCategory('All');
               onClearSearch();
             }}
-            className="mt-5 cursor-pointer rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-800"
+            className="mt-5 cursor-pointer rounded-full bg-[#5a3e2b] px-5 py-2.5 text-sm font-medium text-[#f6f3ec] hover:bg-[#d5851f]"
           >
             Reset Filters
           </button>
@@ -84,9 +84,9 @@ export default function Destinations({
               key={item.id}
               maxTilt={8}
               onClick={() => onSelectDestination(item)}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm hover:border-amber-300/70 hover:shadow-2xl"
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#5a3e2b]/15 bg-white shadow-sm hover:border-[#87a96b] hover:shadow-2xl"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-stone-200">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#ede7db]">
                 <img
                   src={item.image}
                   alt={`${item.title} in ${item.country}`}
@@ -95,19 +95,19 @@ export default function Destinations({
                 />
                 <span
                   style={{ transform: 'translateZ(20px)' }}
-                  className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-stone-900 shadow-sm backdrop-blur-sm transition duration-300 group-hover:bg-amber-300"
+                  className="absolute left-4 top-4 rounded-full bg-[#f6f3ec]/95 px-3 py-1 text-xs font-semibold text-[#5a3e2b] shadow-sm backdrop-blur-sm transition duration-300 group-hover:bg-[#87a96b] group-hover:text-white"
                 >
                   {item.tag}
                 </span>
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-full bg-stone-950/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
-                  <StarIcon className="h-3.5 w-3.5 text-amber-400" />
+                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-full bg-[#5a3e2b]/85 px-2.5 py-1 text-xs font-medium text-[#f6f3ec] backdrop-blur-sm">
+                  <StarIcon className="h-3.5 w-3.5 text-[#d5851f]" />
                   {item.rating.toFixed(1)}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center justify-between text-xs font-medium text-stone-500">
-                  <span className="inline-flex items-center gap-1 text-amber-800">
+                <div className="flex items-center justify-between text-xs font-medium text-[#5a3e2b]/70">
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#87a96b]">
                     <MapPinIcon className="h-3.5 w-3.5" />
                     {item.country}
                   </span>
@@ -117,23 +117,23 @@ export default function Destinations({
                   </span>
                 </div>
 
-                <h3 className="font-display mt-2.5 text-xl font-semibold text-stone-900 transition-colors group-hover:text-amber-800">
+                <h3 className="font-display mt-2.5 text-xl font-semibold text-[#5a3e2b] transition-colors group-hover:text-[#d5851f]">
                   {item.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-stone-600">
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5a3e2b]/80">
                   {item.description}
                 </p>
 
-                <div className="mt-auto flex items-center justify-between border-t border-stone-100 pt-5">
+                <div className="mt-auto flex items-center justify-between border-t border-[#5a3e2b]/10 pt-5">
                   <div>
-                    <span className="text-xs text-stone-500">From</span>
-                    <p className="text-lg font-bold text-stone-900">
+                    <span className="text-xs text-[#5a3e2b]/65">From</span>
+                    <p className="text-lg font-bold text-[#5a3e2b]">
                       ${item.price.toLocaleString()}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 transition-transform duration-300 group-hover:translate-x-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5a3e2b] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:text-[#d5851f]">
                     View Itinerary
-                    <ArrowRightIcon className="h-4 w-4 text-amber-700" />
+                    <ArrowRightIcon className="h-4 w-4 text-[#d5851f]" />
                   </span>
                 </div>
               </div>
